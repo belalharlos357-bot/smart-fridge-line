@@ -1,23 +1,16 @@
-"""智能冰箱群聊一句：输出恰好一句英文到 /output/entry.txt。"""
 import os
 
-ENTRY = "Dad is back for a fourth 2 AM visit to aggressively inspect the pickle jar, which I am deducting straight from his loyalty points."
+ENTRY = "Our nocturnal wanderer commenced round four at 2AM solely to assess whether the pickle juice qualifies as a beverage."
 
 
-def main() -> None:
+def main():
     assert 1 <= len(ENTRY) <= 180
-    # 单句与前提自检：fourth + 2 AM，只有一个句末标点
-    assert "fourth" in ENTRY and "2 AM" in ENTRY
-    assert ENTRY.count(".") == 1 and ENTRY.endswith(".")
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1
+    for token in ("round four", "2AM"):
+        assert token in ENTRY, token
+    out_dir = "/output" if os.path.isdir("/output") else "."
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(ENTRY)
 
 
